@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>ABC ALI | نظام إدارة خدمات المجمع السكني</title>
+
+<meta name="description"
+      content="ABC ALI Residential Services Management System">
+
+<meta name="theme-color"
+      content="#17643d">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet"
+      href="style.css">
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     LOADING
+========================================================= -->
+
+<div id="loadingScreen">
+
+    <div class="loaderLogo">
+        <i class="fa-solid fa-building-shield"></i>
+    </div>
+
+    <h1>ABC ALI</h1>
+
+    <p>Residential Services Management System</p>
+
+</div>
+
+
+<div id="app">
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-shield"></i>
+
+        <div>
+
+            <h2>ABC ALI</h2>
+
+            <span>
+                مجمع المقاومة الإسلامية
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <button class="navButton active"
+                data-page="home">
+
+            <i class="fa-solid fa-house"></i>
+            الرئيسية
+
+        </button>
+
+
+        <button class="navButton"
+                data-page="maintenance">
+
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            الصيانة
+
+        </button>
+
+
+        <button class="navButton"
+                data-page="cleaning">
+
+            <i class="fa-solid fa-broom"></i>
+            التنظيف
+
+        </button>
+
+
+        <button class="navButton"
+                data-page="security">
+
+            <i class="fa-solid fa-shield-halved"></i>
+            الأمن
+
+        </button>
+
+
+        <button class="navButton"
+                data-page="follow">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+            متابعة الطلب
+
+        </button>
+
+
+        <button class="navButton"
+                data-page="login">
+
+            <i class="fa-solid fa-user-lock"></i>
+            تسجيل الدخول
+
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+
+<section class="page active"
+         id="homePage">
+
+    <div class="hero">
+
+        <div class="heroText">
+
+            <h1>
+                مرحباً بكم في
+                <span>ABC ALI</span>
+            </h1>
+
+            <p>
+                نظام إلكتروني متكامل لإدارة خدمات
+                مجمع المقاومة الإسلامية
+                والوحدات السكنية والخدمات والطلبات.
+            </p>
+
+            <div class="heroButtons">
+
+                <button class="primaryButton"
+                        data-open="maintenance">
+
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    طلب صيانة
+
+                </button>
+
+                <button class="secondaryButton"
+                        data-open="cleaning">
+
+                    <i class="fa-solid fa-broom"></i>
+                    طلب تنظيف
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="heroImage">
+
+            <i class="fa-solid fa-city"></i>
+
+        </div>
+
+    </div>
+
+
+    <div class="servicesGrid">
+
+        <div class="serviceCard"
+             data-open="maintenance">
+
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+
+            <h3>الصيانة</h3>
+
+            <p>
+                إرسال طلبات الصيانة
+                إلى القسم الفني.
+            </p>
+
+        </div>
+
+
+        <div class="serviceCard"
+             data-open="cleaning">
+             
+            <i class="fa-solid fa-broom"></i>
+
+            <h3>التنظيف</h3>
+
+            <p>
+                طلبات تنظيف
+                الأماكن العامة والوحدات.
+            </p>
+
+        </div>
+
+
+        <div class="serviceCard"
+             data-open="security">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>الأمن</h3>
+
+            <p>
+                إرسال الشكاوى
+                الأمنية بشكل مباشر.
+            </p>
+
+        </div>
+
+
+        <div class="serviceCard"
+             data-open="login">
+
+            <i class="fa-solid fa-building-user"></i>
+
+            <h3>الإدارة</h3>
+
+            <p>
+                متابعة الخدمات
+                والإحصائيات والوحدات.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="homeStats"
+         id="homeStats">
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MAINTENANCE
+========================================================= -->
+
+<section class="page"
+         id="maintenancePage">
+
+    <div class="pageTitle">
+
+        <h2>
+            طلب صيانة
+        </h2>
+
+        <p>
+            يرسل الطلب مباشرة إلى القسم الفني.
+        </p>
+
+    </div>
+
+
+    <form id="maintenanceForm">
+
+        <div class="formGrid">
+
+            <div>
+
+                <label>اسم الساكن</label>
+
+                <input type="text"
+                       id="residentName"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الوحدة</label>
+
+                <input type="number"
+                       id="unitNumber"
+                       min="1"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الهاتف</label>
+
+                <input type="tel"
+                       id="phoneNumber"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>نوع الصيانة</label>
+
+                <select id="maintenanceType">
+
+                    <option>صيانة سبلت</option>
+                    <option>صيانة باب</option>
+                    <option>صيانة الماء</option>
+                    <option>صيانة الكهرباء</option>
+                    <option>صيانة مجاري</option>
+                    <option>صيانة طلاء</option>
+                    <option>أخرى</option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>مستوى الأولوية</label>
+
+                <select id="priority">
+
+                    <option>عادي</option>
+                    <option>متوسط</option>
+                    <option>عاجل</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="fullWidth">
+
+                <label>وصف المشكلة</label>
+
+                <textarea id="maintenanceDescription"
+                          rows="6"
+                          placeholder="اكتب تفاصيل المشكلة..."
+                          required></textarea>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit"
+                class="primaryButton">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            إرسال الطلب
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================================
+     CLEANING
+========================================================= -->
+
+<section class="page"
+         id="cleaningPage">
+
+    <div class="pageTitle">
+
+        <h2>طلبات التنظيف</h2>
+
+        <p>
+            إرسال الطلب مباشرة إلى قسم التنظيف.
+        </p>
+
+    </div>
+
+
+    <form id="cleaningForm">
+
+        <div class="formGrid">
+
+            <div>
+
+                <label>اسم الساكن</label>
+
+                <input type="text"
+                       id="cleanResident"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الوحدة</label>
+
+                <input type="number"
+                       id="cleanUnit"
+                       min="1"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الهاتف</label>
+
+                <input type="tel"
+                       id="cleanPhone"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>نوع الخدمة</label>
+
+                <select id="cleanType">
+
+                    <option>تنظيف المنزل</option>
+                    <option>تنظيف السطح</option>
+                    <option>تنظيف الحديقة</option>
+                    <option>تنظيف الشارع</option>
+                    <option>رفع النفايات</option>
+                    <option>أخرى</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="fullWidth">
+
+                <label>تفاصيل الطلب</label>
+
+                <textarea id="cleanDescription"
+                          rows="6"></textarea>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit"
+                class="primaryButton">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            إرسال الطلب
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================================
+     SECURITY
+========================================================= -->
+
+<section class="page"
+         id="securityPage">
+
+    <div class="pageTitle">
+
+        <h2>الشكاوى الأمنية</h2>
+
+        <p>
+            ترسل مباشرة إلى قسم الأمن.
+        </p>
+
+    </div>
+
+
+    <form id="securityForm">
+
+        <div class="formGrid">
+
+            <div>
+
+                <label>اسم الساكن</label>
+
+                <input type="text"
+                       id="securityName"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الوحدة</label>
+
+                <input type="number"
+                       id="securityUnit"
+                       min="1"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>رقم الهاتف</label>
+
+                <input type="tel"
+                       id="securityPhone"
+                       required>
+
+            </div>
+
+
+            <div>
+
+                <label>نوع الشكوى</label>
+
+                <select id="securityType">
+
+                    <option>إزعاج</option>
+                    <option>سرقة</option>
+                    <option>تجاوز</option>
+                    <option>مشكلة أمنية</option>
+                    <option>أخرى</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="fullWidth">
+
+                <label>تفاصيل الشكوى</label>
+
+                <textarea id="securityDescription"
+                          rows="6"></textarea>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit"
+                class="primaryButton">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            إرسال الشكوى
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- =========================================================
+     FOLLOW REQUEST
+========================================================= -->
+
+<section class="page"
+         id="followPage">
+
+    <div class="pageTitle">
+
+        <h2>متابعة الطلب</h2>
+
+        <p>
+            أدخل رقم الطلب لمعرفة حالته.
+        </p>
+
+    </div>
+
+
+    <div class="followBox">
+
+        <input type="text"
+               id="followNumber"
+               placeholder="مثال: MNT-123456">
+
+        <button id="followButton"
+                class="primaryButton">
+
+            <i class="fa-solid fa-search"></i>
+            بحث
+
+        </button>
+
+    </div>
+
+
+    <div id="followResult"></div>
+
+</section>
+
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<section class="page"
+         id="loginPage">
+
+    <div class="loginContainer">
+
+        <div class="loginCard">
+
+            <div class="loginLogo">
+
+                <i class="fa-solid fa-user-lock"></i>
+
+                <h2>ABC ALI</h2>
+
+                <p>تسجيل الدخول للنظام</p>
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <label>اسم المستخدم</label>
+
+                <input type="text"
+                       id="username"
+                       required>
+
+
+                <label>كلمة المرور</label>
+
+                <input type="password"
+                       id="password"
+                       required>
+
+
+                <label>نوع الحساب</label>
+
+                <select id="loginRole">
+
+                    <option value="resident">الساكن</option>
+                    <option value="technical">القسم الفني</option>
+                    <option value="cleaning">قسم التنظيف</option>
+                    <option value="security">قسم الأمن</option>
+                    <option value="manager">الإدارة</option>
+                    <option value="executive">المدير المفوض</option>
+
+                </select>
+
+
+                <button type="submit"
+                        class="primaryButton">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    دخول
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     RESIDENT DASHBOARD
+========================================================= -->
+
+<section id="residentDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <div>
+
+            <h2>لوحة الساكن</h2>
+
+            <p id="residentWelcome"></p>
+
+        </div>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="residentStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div class="dashboardSection">
+
+        <h3>
+            بيانات الوحدة
+        </h3>
+
+        <div id="residentUnitInfo"></div>
+
+    </div>
+
+
+    <div class="dashboardSection">
+
+        <h3>
+            طلباتي
+        </h3>
+
+        <div id="residentRequests"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TECHNICAL DASHBOARD
+========================================================= -->
+
+<section id="technicalDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <h2>لوحة القسم الفني</h2>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="technicalStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div id="technicalRequests"></div>
+
+</section>
+
+
+<!-- =========================================================
+     CLEANING DASHBOARD
+========================================================= -->
+
+<section id="cleaningDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <h2>لوحة قسم التنظيف</h2>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="cleaningStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div id="cleaningRequests"></div>
+
+</section>
+
+
+<!-- =========================================================
+     SECURITY DASHBOARD
+========================================================= -->
+
+<section id="securityDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <h2>لوحة قسم الأمن</h2>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="securityStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div id="securityRequests"></div>
+
+</section>
+
+
+<!-- =========================================================
+     MANAGER DASHBOARD
+========================================================= -->
+
+<section id="managerDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <div>
+
+            <h2>لوحة الإدارة</h2>
+
+            <p>
+                إدارة المستخدمين والوحدات والطلبات.
+            </p>
+
+        </div>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="managerStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div class="managementTabs">
+
+        <button class="managementTab active"
+                onclick="managerSection('requests',this)">
+
+            <i class="fa-solid fa-list-check"></i>
+            الطلبات
+
+        </button>
+
+
+        <button class="managementTab"
+                onclick="managerSection('users',this)">
+
+            <i class="fa-solid fa-users"></i>
+            المستخدمون
+
+        </button>
+
+
+        <button class="managementTab"
+                onclick="managerSection('units',this)">
+
+            <i class="fa-solid fa-building"></i>
+            الوحدات
+
+        </button>
+
+
+        <button class="managementTab"
+                onclick="managerSection('logs',this)">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            سجل العمليات
+
+        </button>
+
+    </div>
+
+
+    <div id="managerContent"></div>
+
+</section>
+
+
+<!-- =========================================================
+     EXECUTIVE DASHBOARD
+========================================================= -->
+
+<section id="executiveDashboard"
+         class="dashboard hidden">
+
+    <div class="dashboardHeader">
+
+        <div>
+
+            <h2>لوحة المدير المفوض</h2>
+
+            <p>
+                الرؤية العامة لأداء المجمع.
+            </p>
+
+        </div>
+
+        <button class="dangerButton"
+                onclick="logout()">
+
+            تسجيل الخروج
+
+        </button>
+
+    </div>
+
+
+    <div id="executiveStatistics"
+         class="statisticsGrid">
+    </div>
+
+
+    <div id="executiveContent"></div>
+
+</section>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div id="modal">
+
+    <div class="modalContent">
+
+        <button id="closeModal">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div id="toastContainer"></div>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div>
+
+        <h3>ABC ALI</h3>
+
+        <p>
+            نظام إدارة خدمات المجمع السكني
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <p>
+            مجمع المقاومة الإسلامية
+        </p>
+
+        <p>
+            <span id="footerUnitCount">1000</span>
+            وحدة سكنية
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <p>
+            المدير المفوض
+        </p>
+
+        <strong>
+            علي الرضا
+        </strong>
+
+    </div>
+
+</footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
